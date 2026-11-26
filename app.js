@@ -4,7 +4,7 @@
 
 // 1. PASTE YOUR FREE TMDB API KEY BELOW (Get one free at themoviedb.org/settings/api)
 const TMDB_API_KEY = "YOUR_TMDB_API_KEY_HERE";
-const TMDB_BASE = "https://api.themoviedb.org/3";
+const TMDB_BASE = "https://api.themoviedb.org/3"; 
 const IMG_POSTER = "https://image.tmdb.org/t/p/w500";
 const IMG_BACKDROP = "https://image.tmdb.org/t/p/original";
 
