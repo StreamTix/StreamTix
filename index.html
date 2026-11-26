@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamTix - Watch Movies, TV Shows & Anime</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" onclick="goHome()">
+      <i class="fa-solid fa-play-circle"></i>
+      <span class="brand-text">StreamTix</span>
+    </div>
+
+    <div class="nav-item active" data-nav="home" onclick="goHome(this)">
+      <i class="fa-solid fa-house"></i><span class="nav-text">Home</span>
+    </div>
+    <div class="nav-item" data-nav="search" onclick="openSearchView(this)">
+      <i class="fa-solid fa-magnifying-glass"></i><span class="nav-text">Search</span>
+    </div>
+    <div class="nav-item" data-nav="browse" onclick="loadBrowse('all', this)">
+      <i class="fa-solid fa-border-all"></i><span class="nav-text">Browse</span>
+    </div>
+
+    <div class="nav-label">MEDIA</div>
+    <div class="nav-item" data-nav="movie" onclick="loadBrowse('movie', this)">
+      <i class="fa-solid fa-film"></i><span class="nav-text">Movies</span>
+    </div>
+    <div class="nav-item" data-nav="tv" onclick="loadBrowse('tv', this)">
+      <i class="fa-solid fa-tv"></i><span class="nav-text">TV Shows</span>
+    </div>
+    <div class="nav-item" data-nav="anime" onclick="loadBrowse('anime', this)">
+      <i class="fa-solid fa-wand-magic-sparkles"></i><span class="nav-text">Anime</span>
+    </div>
+    <div class="nav-item" data-nav="watchlist" onclick="loadSaved('watchlist', this)">
+      <i class="fa-regular fa-heart"></i><span class="nav-text">Watchlist</span>
+    </div>
+    <div class="nav-item" data-nav="history" onclick="loadSaved('history', this)">
+      <i class="fa-solid fa-clock-rotate-left"></i><span class="nav-text">History</span>
+    </div>
+
+    <div class="nav-label">MORE</div>
+    <div class="nav-item" onclick="alert('StreamTix indexes third-party embeds and metadata from TMDB. No media files are hosted on our servers.')">
+      <i class="fa-regular fa-file-lines"></i><span class="nav-text">Legal/DMCA</span>
+    </div>
+
+    <button class="collapse-btn" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">
+      <i class="fa-solid fa-angles-left"></i> <span class="nav-text">Collapse</span>
+    </button>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-wrapper">
+
+    <!-- VIEW 1: HOME DASHBOARD -->
+    <div id="homeView">
+      <div class="hero" id="heroBanner">
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">Loading...</h1>
+          <div class="hero-meta" id="heroMeta"></div>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-btns">
+            <button class="btn-play" id="heroPlayBtn"><i class="fa-solid fa-play"></i> Play</button>
+            <button class="btn-add" id="heroWatchlistBtn" title="Add to Watchlist"><i class="fa-solid fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="continueSection" style="display:none;">
+        <div class="section-header"><h2 class="section-title">Continue Watching ↗</h2></div>
+        <div class="row-scroll" id="continueRow"></div>
+      </div>
+
+      <div class="section-header"><h2 class="section-title">Top 10 Movies This Week</h2></div>
+      <div class="row-scroll" id="top10Row"></div>
+
+      <div class="section-header"><h2 class="section-title">Trending Shows</h2></div>
+      <div class="row-scroll" id="trendingShowsRow"></div>
+
+      <div class="section-header"><h2 class="section-title">Top Rated Movies</h2></div>
+      <div class="row-scroll" id="topRatedRow"></div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Popular Networks</h2>
+          <p class="section-sub">Jump straight to content from your favorite services</p>
+        </div>
+      </div>
+      <div class="brand-grid">
+        <div class="network-tile" style="background:#000;color:#e50914;border:1px solid #262626;" onclick="filterByNetwork(213, 'Netflix')">NETFLIX</div>
+        <div class="network-tile" style="background:linear-gradient(135deg,#041e42,#006e99);color:#fff;" onclick="filterByNetwork(2739, 'Disney+')">Disney+</div>
+        <div class="network-tile" style="background:#fff;color:#00a8e1;" onclick="filterByNetwork(1024, 'Prime Video')">prime video</div>
+        <div class="network-tile" style="background:#0b0b0c;color:#fff;border:1px solid #262626;" onclick="filterByNetwork(49, 'HBO Max')">HBO max</div>
+        <div class="network-tile" style="background:#1c1c1e;color:#fff;" onclick="filterByNetwork(2552, 'Apple TV+')">tv+</div>
+        <div class="network-tile" style="background:#1ce783;color:#040405;" onclick="filterByNetwork(453, 'Hulu')">hulu</div>
+        <div class="network-tile" style="background:#f47521;color:#fff;" onclick="filterByNetwork(1112, 'Crunchyroll')">Crunchyroll</div>
+        <div class="network-tile" style="background:#0064ff;color:#fff;" onclick="filterByNetwork(4330, 'Paramount+')">Paramount+</div>
+      </div>
+
+      <div class="section-header"><h2 class="section-title">Studios</h2></div>
+      <div class="brand-grid">
+        <div class="studio-tile" onclick="filterByStudio(420, 'Marvel Studios')">MARVEL STUDIOS</div>
+        <div class="studio-tile" onclick="filterByStudio(3, 'Pixar')">PIXAR</div>
+        <div class="studio-tile" onclick="filterByStudio(2, 'Walt Disney')">WALT DISNEY</div>
+        <div class="studio-tile" onclick="filterByStudio(174, 'Warner Bros.')">WARNER BROS</div>
+        <div class="studio-tile" onclick="filterByStudio(33, 'Universal')">UNIVERSAL</div>
+        <div class="studio-tile" onclick="filterByStudio(521, 'DreamWorks')">DREAMWORKS</div>
+        <div class="studio-tile" onclick="filterByStudio(4, 'Paramount')">PARAMOUNT</div>
+        <div class="studio-tile" onclick="filterByStudio(5, 'Columbia Pictures')">COLUMBIA</div>
+        <div class="studio-tile" onclick="filterByStudio(25, '20th Century')">20TH CENTURY</div>
+        <div class="studio-tile" onclick="filterByStudio(923, 'Legendary')">LEGENDARY</div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: SEARCH & BROWSE GRID -->
+    <div id="gridView" style="display:none;">
+      <div class="search-box-wrap" id="searchBoxWrap" style="display:none;">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search any movie, TV show, or anime..." onkeyup="handleSearch(event)" />
+      </div>
+      <div class="section-header"><h2 class="section-title" id="gridViewTitle">Browse</h2></div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </div>
+
+    <!-- VIEW 3: WATCH / PLAYER PAGE (MATCHING SCREENSHOT) -->
+    <div id="watchView" style="display:none;">
+      <div class="watch-topbar">
+        <button class="back-btn" onclick="closeWatchView()"><i class="fa-solid fa-arrow-left"></i> <span id="watchBackTitle">Back</span></button>
+      </div>
+
+      <div class="watch-layout">
+        <!-- Left/Center Player & Server Switcher -->
+        <div class="watch-left">
+          <div class="player-container">
+            <iframe id="streamIframe" src="" allowfullscreen frameborder="0" referrerpolicy="origin"></iframe>
+          </div>
+
+          <!-- TV Season/Episode Selector -->
+          <div class="tv-controls" id="tvControls" style="display:none;">
+            <select id="seasonSelect" onchange="loadEpisodes()"></select>
+            <select id="episodeSelect" onchange="updateStreamSource()"></select>
+          </div>
+
+          <div class="now-playing-bar">
+            <div>
+              <span class="np-label">Now Playing</span>
+              <h3 id="npTitle">Movie Title</h3>
+            </div>
+            <div class="np-actions">
+              <button class="icon-btn" id="watchAddBtn" title="Add to Watchlist"><i class="fa-solid fa-plus"></i></button>
+              <button class="icon-btn" onclick="copyShareLink()" title="Share"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+          </div>
+
+          <!-- Multi-Server Grid (Exact Style from Screenshot) -->
+          <div class="server-box">
+            <p class="server-tip">📌 Please try different servers if one isn't working, and consider using ad blockers or the Brave browser 😊.</p>
+            <div class="server-grid" id="serverGrid"></div>
+          </div>
+
+          <div class="section-header"><h2 class="section-title">Recommended</h2></div>
+          <div class="row-scroll" id="recommendedRow"></div>
+        </div>
+
+        <!-- Right Details, Trailers & Cast Sidebar -->
+        <aside class="watch-right">
+          <div class="detail-top">
+            <div class="detail-poster">
+              <span class="rating-pill" id="detailRating">★ 0.0</span>
+              <img id="detailPosterImg" src="" alt="Poster" />
+            </div>
+            <div class="detail-stats">
+              <div class="stat-group"><span class="stat-lbl">STATUS</span><span class="stat-val" id="detailStatus">Released</span></div>
+              <div class="stat-group"><span class="stat-lbl">PRODUCTION</span><span class="stat-val" id="detailProd">-</span></div>
+              <div class="stat-group"><span class="stat-lbl">AIRED</span><span class="stat-val" id="detailAired">-</span></div>
+            </div>
+          </div>
+
+          <h2 class="detail-title" id="detailTitle">Title</h2>
+          <div class="detail-overview-box">
+            <p id="detailOverview"></p>
+          </div>
+
+          <div class="genre-tags" id="detailGenres"></div>
+
+          <h3 class="right-sub">Trailers</h3>
+          <div class="trailer-grid" id="trailerGrid"></div>
+
+          <h3 class="right-sub">Characters / Cast</h3>
+          <div class="cast-list" id="castList"></div>
+        </aside>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
